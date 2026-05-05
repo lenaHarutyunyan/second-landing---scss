@@ -1,0 +1,77 @@
+$primary-color: #0280fa;
+$header-height: 70px;
+
+@mixin flex {
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin grid($count) {
+    display: grid;
+    grid-template-columns: repeat($count, 1fr);
+}
+
+$colors: (
+    "ligth-gray": gray,
+    "gray": #333333,
+    "blue": $primary-color,
+    "white": #ffffff,
+    "section": #f8f9fa,
+    "green": #168e16,
+    "black": black
+);
+
+@each $name, $color in $colors {
+    .bg-#{$name} {
+        background-color: $color;
+    }
+
+    .text-#{$name} {
+        color: $color;
+    }
+}
+
+$gap: (
+    "xxs": 5px,
+    "xs": 10px,
+    "s": 20px,
+    "m": 25px,
+    "l": 30px,
+    "xl": 40px,
+    "xxl": 50px,
+    "xxxl": 60px
+);
+
+@each $name, $size in $gap {
+    .gap-#{$name} {
+        gap: $size;
+    }
+}
+
+//1-in tarberak var-ov
+$mob: 576px;
+$sm: 768px;
+$md: 992px;
+$lg: 1200px;
+
+//2-rd tarberaky mixin-ov
+
+@mixin for-size($size) {
+    @if $size == "lg" {
+        @media (max-width: 1200px) {
+            @content;
+        }
+    } @else if $size == "md" {
+        @media (max-width: 992px) {
+            @content;
+        }
+    } @else if $size == "sm" {
+        @media (max-width: 768px) {
+            @content;
+        }
+    } @else if $size == "mobile" {
+        @media (max-width: 576px) {
+            @content;
+        }
+    }
+}

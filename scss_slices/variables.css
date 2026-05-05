@@ -1,0 +1,87 @@
+.bg-ligth-gray {
+  background-color: gray;
+}
+
+.text-ligth-gray {
+  color: gray;
+}
+
+.bg-gray {
+  background-color: #333333;
+}
+
+.text-gray {
+  color: #333333;
+}
+
+.bg-blue {
+  background-color: #0280fa;
+}
+
+.text-blue {
+  color: #0280fa;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.bg-section {
+  background-color: #f8f9fa;
+}
+
+.text-section {
+  color: #f8f9fa;
+}
+
+.bg-green {
+  background-color: #168e16;
+}
+
+.text-green {
+  color: #168e16;
+}
+
+.bg-black {
+  background-color: black;
+}
+
+.text-black {
+  color: black;
+}
+
+.gap-xxs {
+  gap: 5px;
+}
+
+.gap-xs {
+  gap: 10px;
+}
+
+.gap-s {
+  gap: 20px;
+}
+
+.gap-m {
+  gap: 25px;
+}
+
+.gap-l {
+  gap: 30px;
+}
+
+.gap-xl {
+  gap: 40px;
+}
+
+.gap-xxl {
+  gap: 50px;
+}
+
+.gap-xxxl {
+  gap: 60px;
+}/*# sourceMappingURL=variables.css.map */

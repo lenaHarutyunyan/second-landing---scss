@@ -1,0 +1,585 @@
+@import "scss_slices/variables.scss";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.title {
+    color: $primary-color;
+    font-size: 38px;
+    font-weight: 900;
+    text-align: center;
+    font-family:
+        Times,
+        Times New Roman,
+        serif;
+}
+
+.paragraph {
+    color: rgb(89, 86, 86);
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.wrapper {
+    @include flex;
+    gap: 50px;
+}
+
+.icons-size {
+    font-size: 35px;
+    color: $primary-color;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+    padding: 65px 20px;
+    margin: 0 auto;
+
+    @include for-size("lg") {
+        max-width: 1000px;
+    }
+
+    @media (max-width: $md) {
+        max-width: 800px;
+    }
+
+    @media (max-width: $sm) {
+        max-width: 550px;
+    }
+
+    @media (max-width: $mob) {
+        max-width: 380px;
+    }
+}
+
+header {
+    width: 100%;
+    position: fixed;
+    height: $header-height;
+    z-index: 10;
+
+    .header-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        height: $header-height;
+
+        @media (max-width: $sm) {
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            cursor: pointer;
+
+            @media (max-width: $lg) {
+                font-size: 20px;
+            }
+
+            @media (max-width: $sm) {
+                font-size: 12px;
+            }
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.615);
+            flex-wrap: wrap;
+
+            @media (max-width: $lg) {
+                font-size: 18px;
+                gap: 10px;
+            }
+
+            @media (max-width: $sm) {
+                font-size: 16px;
+            }
+
+            @media (max-width: $mob) {
+                font-size: 10px;
+            }
+
+            .nav-item {
+                position: relative;
+                height: $header-height;
+                display: flex;
+                align-items: center;
+
+                .dropdown-menu {
+                    position: absolute;
+                    list-style: none;
+                    display: none;
+                    padding: 5px;
+                    position: fixed;
+                    top: 65px;
+
+                    li {
+                        padding: 8px 10px;
+                        background-color: $primary-color;
+                    }
+                }
+            }
+
+            .nav-item:hover {
+                color: white;
+                cursor: pointer;
+                display: flex;
+            }
+
+            .nav-item:hover .dropdown-menu {
+                display: block;
+            }
+
+            .nav-item:hover {
+                color: white;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+main {
+    padding-top: $header-height;
+}
+
+.hero {
+    display: flex;
+    position: relative;
+    height: calc(100vh - $header-height);
+    align-items: center;
+    background-image: url(images/header-photo.jpg);
+    background-size: cover;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-text {
+        @include flex;
+        align-items: center;
+        font-size: 32px;
+        text-align: center;
+        position: relative;
+
+        @media (max-width: $sm) {
+            font-size: 20px;
+        }
+    }
+}
+
+.about-grid {
+    @include grid(2);
+
+    @media (max-width: $lg) {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-block-img {
+        width: 100%;
+    }
+
+    .about-text {
+        @include flex;
+        justify-content: space-between;
+        align-items: start;
+
+        @media (max-width: $lg) {
+            gap: 20px;
+            align-items: center;
+        }
+
+        div {
+            font-size: 18px;
+        }
+    }
+}
+
+.team {
+    border-bottom: 1px rgba(89, 86, 86, 0.503) solid;
+
+    .team-header {
+        @include flex;
+        align-items: center;
+
+        p {
+            text-align: center;
+            width: 60%;
+        }
+    }
+
+    .team-grid {
+        @include grid(4);
+
+        @media (max-width: $lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: $sm) {
+            grid-template-columns: 1fr;
+        }
+
+        .team-grid-card {
+            @include flex;
+            transition: 0.5s ease;
+
+            img {
+                height: 300px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            > div {
+                padding: 15px;
+                @include flex;
+            }
+        }
+
+        .team-grid-card:hover {
+            transform: scale(1.05);
+            border-bottom: 1px solid $primary-color;
+        }
+    }
+}
+
+.portfolio-header {
+    @include flex;
+    align-items: center;
+
+    .portfolio-buttons {
+        display: flex;
+
+        button {
+            padding: 4px 20px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        button:hover {
+            background-color: $primary-color;
+            color: white;
+            cursor: pointer;
+        }
+    }
+}
+
+.portfolio-gallery {
+    column-count: 4;
+    column-gap: 20px;
+
+    @media (max-width: $lg) {
+        column-count: 3;
+    }
+
+    @media (max-width: $sm) {
+        column-count: 2;
+    }
+
+    @media (max-width: $mob) {
+        column-count: 1;
+    }
+
+    img {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+}
+
+.services-grid {
+    @include grid(3);
+
+    @media (max-width: $lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $sm) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-grid-card {
+        @include flex;
+
+        div i {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+.testimonials-wrapper {
+    align-items: center;
+
+    p {
+        width: 55%;
+        text-align: center;
+        font-size: 24px;
+        font-style: italic;
+    }
+
+    .testimonials-person {
+        display: flex;
+        align-items: center;
+
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+        }
+    }
+
+    .testimonials-powers {
+        display: flex;
+        font-size: 20px;
+    }
+}
+
+.pricing-grid {
+    @include grid(3);
+    justify-content: center;
+
+    @media (max-width: $lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $sm) {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-grid-card {
+        @include flex;
+        padding: 30px 15px;
+        align-items: center;
+
+        .pricing-grid-p {
+            @include flex;
+
+            .mute {
+                opacity: 0.2;
+                text-decoration: line-through;
+            }
+        }
+    }
+}
+
+.questions-grid {
+    @include grid(2);
+
+    @media (max-width: $lg) {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    div {
+        @include flex;
+    }
+}
+
+.information-grid {
+    @include grid(2);
+
+    @media (max-width: $sm) {
+        grid-template-columns: 1fr;
+    }
+
+    .information-grid-card {
+        display: flex;
+
+        @media (max-width: $mob) {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        div {
+            @include flex;
+
+            span {
+                cursor: pointer;
+            }
+        }
+    }
+
+    .grid-block-img {
+        width: 100%;
+    }
+}
+
+.blog-grid {
+    @include grid(3);
+
+    @media (max-width: $lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $sm) {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-grid-card {
+        @include flex;
+
+        div {
+            @include flex;
+
+            p {
+                color: rgb(176, 167, 167);
+                word-spacing: 8px;
+            }
+        }
+
+        span {
+            cursor: pointer;
+        }
+    }
+}
+
+.contact-grid {
+    @include grid(3);
+    text-align: center;
+
+    @media (max-width: $lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $sm) {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid-card {
+        @include flex;
+    }
+}
+
+.contact-form {
+    @include flex;
+    padding: 40px 30px;
+    width: 100%;
+
+    .name-row {
+        @include grid(2);
+
+        @media (max-width: $sm) {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            @include flex;
+        }
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid gray;
+    }
+
+    textarea {
+        border-radius: 20px;
+        padding: 8px;
+        height: 100px;
+        border: 1px solid gray;
+        max-width: 100%;
+    }
+
+    button {
+        align-self: flex-start;
+    }
+}
+
+.footer-grid {
+    @include grid(4);
+
+    @media (max-width: $lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $sm) {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-item {
+        @include flex;
+
+        a {
+            display: block;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            font-size: 25px;
+
+            i {
+                padding: 8px 8px;
+            }
+
+            i:nth-child(1):hover {
+                background-color: blue;
+                color: white;
+            }
+
+            i:nth-child(2):hover {
+                background-color: #0280fa;
+                color: white;
+            }
+
+            i:nth-child(3):hover {
+                background-color: white;
+                color: red;
+            }
+
+            i:nth-child(4):hover {
+                background-color: #394f64;
+                color: white;
+            }
+        }
+
+        .input-btn {
+            @include grid(2);
+            border: 1px solid gray;
+            border-radius: 30px;
+            overflow: hidden;
+
+            input {
+                padding: 12px 15px;
+                background: transparent;
+                outline: none;
+                border: none;
+            }
+
+            button {
+                cursor: pointer;
+                border: 1px solid $primary-color;
+            }
+        }
+    }
+}
+
+.footer-info {
+    text-align: center;
+    border-top: 1px solid gray;
+}
